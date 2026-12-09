@@ -1,0 +1,55 @@
+
+Table Hospital {
+    hospital_id int [pk, increment]
+    name varchar(100) [not null]
+    street_address VARCHAR(150) [not null]
+    city VARCHAR(100) [not null]
+    state CHAR(2) [not null]
+    zip_code VARCHAR(10) [not null]
+    phone_number varchar(20) [not null]
+    hospital_type ENUM('Public', 'Private') [not null]
+}
+
+Table Department {
+    department_id int [pk, increment]
+    name varchar(100) [not null]
+    phone_number varchar(20) [not null]
+    hospital_id int [ref: > Hospital.hospital_id, not null]
+}
+
+Table Insurance {
+    insurance_id int [pk, increment]
+    provider varchar(100) [not null]
+    policy text [not null]
+}
+
+Table Specialty {
+    specialty_id int [pk, increment]
+    specialty_name varchar(100) [not null]
+}
+
+Table Patient {
+    patient_id int [pk, increment]
+    name varchar(100) [not null]
+    last_name varchar(100) [not null]
+    dob date [not null]
+    insurance_id int [ref: > Insurance.insurance_id]
+    insurance_tier varchar(100)
+}
+
+Table Appointment {
+    appointment_id int [pk, increment]
+    patient_id int [ref: > Patient.patient_id, not null]
+    doctor_id int [ref: > Doctor.doctor_id, not null]
+    appointment_date datetime [not null]
+    status ENUM('Scheduled', 'Completed', 'Cancelled') [not null, default: 'Scheduled']
+}
+
+Table Doctor {
+    doctor_id int [pk, increment]
+    name varchar(100) [not null]
+    last_name varchar(100) [not null]
+    dob date [not null]
+    department_id int [ref: > Department.department_id, not null]
+    specialty_id int [ref: > Specialty.specialty_id, not null]
+}
